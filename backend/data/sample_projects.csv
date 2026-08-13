@@ -1,0 +1,181 @@
+project_id,project_name,client_name,project_manager,start_date,end_date,status,budget,currency,country,postal_code,last_modified,client_email
+P0001,Intégration Réseau Orion,Northwind Traders,P. Andrianina,2024-03-01,2024-09-22,On Hold,47337.77,USD,United States,24472,2025-02-05,sales@northwind.us
+P0002,Cloud Migration Phase 1,Milano Design Studio,K. Johnson,2025-05-18,2026-04-24,Cancelled,127228.44,CHF,Italy,70146,2025-05-21,ciao@milanodesign.it
+P0003,Migration ERP Meridian,Northwind Traders,T. Meyer,2026-12-12,2027-04-28,In Progress,199737.33,MGA,United States,57875,2026-08-03,sales@northwind.us
+P0004,Smart One ERP,Smart One ERP,M. Schmidt,2026-03-06,2026-08-01,Completed,11385.43,CHF,Netherlands,304078,2026-01-02,info@dutchcloud.nl
+P0005,Refonte Portail Xanadu,Milano Design Studio,L. Rossi,2024-11-06,2024-10-11,In Progress,165931.78,GBP,Italy,80396,2025-12-30,
+P0006,Migration Datawarehouse Vertex,MedTech Solutions,S. Martin,2025-04-29,2026-03-08,In Progress,202521.51,GBP,Germany,90599,2025-05-26,hello@medtech-sol.com
+P0007,Déploiement Réseau Vertex,Milano Design Studio,K. Johnson,2026-10-05,2027-07-19,In Progress,48011.41,EUR,Italy,97573660,2025-07-01,ciao@milanodesign.it
+P0008,Extension Cloud Vireo,DutchCloud BV,N. Rakoto,2024-01-02,2024-06-29,On Hold,54358.77,USD,Netherlands,525002,2026-08-24,info@dutchcloud.nl
+P0009,Optimisation Réseau Horizon,MedTech Solutions,J. Dupont,2026-12-13,2027-06-27,Planned,96529.74,MGA,Germany,91545,2025-05-20,hello@medtech-sol.com
+P0010,Sécurisation Support Aurora,MedTech Solutions,S. Martin,2026-09-24,2027-09-01,On Hold,47679.65,CHF,Germany,95392,2026-01-23,hello@medtech-sol.com
+P0011,Consolidation Infra Summit,EnergyNova,A. Randria,2024-09-17,2024-12-26,Completed,237453.09,CHF,Spain,69029,2025-11-22,contact@energynova.es
+P0012,Refonte CRM Vector,Milano Design Studio,M. Schmidt,2024-08-01,2025-04-22,In Progress,86136.26,EUR,Italy,35521,2026-12-27,ciao@milanodesign.it
+P0013,Audit Support Quartz,Alpine Logistics,L. Rossi,2024-01-24,2024-06-17,On Hold,66137.51,JPY,Switzerland,5410,2025-02-19,info@alpinelog.ch
+P0014,Optimisation Réseau Meridian,Northwind Traders,P. Andrianina,2026-05-09,2026-08-12,On Hold,0,MGA,United States,58617,2026-08-15,sales@northwind.us
+P0015,Consolidation Facturation Vector,Retail Plus,A. Randria,2026-07-13,2026-08-29,In Progress,77252.61,eur,United Kingdom,411526,2025-06-14,support@retailplus.co.uk
+P0016,Déploiement Facturation Cypher,Global Bank Corp,N. Rakoto,2024-07-09,2025-01-08,Cancelled,246392.64,MGA,France,06296,2025-06-10,info@globalbank.com
+P0017,Déploiement CRM Cobalt,Smart One ERP,L. Rossi,2025-11-09,2026-03-04,Planned,105273.57,CHF,Madagascar,844,2025-11-01,contact@smartone.mg
+P0018,Consolidation Cloud Prism,Retail Plus,N. Rakoto,2024-04-11,2024-11-08,Planned,139667.35,MGA,United Kingdom,205061,2025-10-29,support@retailplus.co.uk
+P0019,Extension Infra Solstice,Milano Design Studio,A. Randria,2025-02-12,2025-04-12,On Hold,55703.48,GBP,Italy,17146,2026-04-28,ciao@milanodesign.it
+P0020,Audit API Juniper,BeneluxWorks,T. Meyer,2024-07-05,2025-06-08,Completed,99944.14,GBP,Belgium,6527,2025-02-15,office@beneluxworks.be
+P0021,Optimisation Facturation Cobalt,EnergyNova,L. Rossi,2026-08-10,2027-01-01,Pending Review,210084.29,CHF,Spain,02115,2026-07-09,contact@energynova.es
+P0022,Intégration API Onyx,Northwind Traders,A. Randria,2025-04-10,2026-01-28,Cancelled,210995.31,CHF,United States,68793,2025-05-11,sales@northwind.us
+P0023,Refonte Cloud Pinnacle,EnergyNova,A. Randria,2026-03-19,2027-03-29,Planned,128014.86,CHF,Spain,99217,2025-06-27,contact@energynova.es
+P0024,Intégration Datawarehouse Solstice,MedTech Solutions,A. Randria,2025-01-29,2025-04-13,In Progress,N/A,MGA,Germany,32945,2025-04-12,hello@medtech-sol.com
+P0025,Refonte CRM Onyx,Global Bank Corp,S. Martin,2026-03-24,2027-01-10,On Hold,214872.92,CHF,France,70998,2026-03-06,info@globalbank.com
+P0026,Déploiement Support Xanadu,Global Bank Corp,N. Rakoto,2025-13-40,2025-01-26,On Hold,149043.86,EUR,France,19148,2025-12-19,info@globalbank.com
+P0027,Optimisation Infra Quartz,Northwind Traders,R. Fontaine,2026-02-23,2027-02-03,Completed,145145.69,MGA,United States,02462,2026-09-26,sales@northwind.us
+P0028,Modernisation Cloud Yonder,Milano Design Studio,S. Martin,not_a_date,2024-10-18,On Hold,174175.87,EUR,Italy,52677223,2025-11-07,ciao@milanodesign.it
+P0029,Modernisation Réseau Titan,EnergyNova,J. Dupont,2026-10-03,2027-10-04,Completed,243261.68,USD,Spain,24754,2026-03-03,contact@energynova.es
+P0030,Modernisation ERP Delta,Milano Design Studio,L. Rossi,2025-01-19,2025-09-12,Planned,228791.04,MGA,Italy,78508,2026-02-25,ciao@milanodesign.it
+P0031,Intégration Réseau Atlas,Global Bank Corp,M. Schmidt,2026-11-03,2027-06-07,Completed,196226.53,CHF,France,90233,2025-03-01,info@globalbank.com
+P0032,Migration API Pinnacle,Retail Plus,S. Martin,2026-07-23,2026-08-27,Planned,177635.32,GBP,United Kingdom,578610,2026-02-23,support@retailplus.co.uk
+P0033,Migration Facturation Sable,Alpine Logistics,R. Fontaine,2026-07-02,2026-10-10,On Hold,148785.66,GBP,Switzerland,5241,2025-10-19,info@alpinelog.ch
+P0034,Consolidation ERP Aurora,Smart One ERP,N. Rakoto,2024-04-11,2024-03-15,Planned,196058.38,USD,Madagascar,0,2025-10-03,contact@smartone.mg
+P0035,Consolidation Facturation Lyric,Northwind Traders,A. Randria,2024-02-11,2025-02-04,Cancelled,121153.82,USD,United States,29034,2026-09-15,invalid-email
+P0036,Optimisation API Meridian,EnergyNova,S. Martin,2026-05-17,2024-03-15,Planned,117454.51,USD,Spain,74896,2026-08-22,invalid-email
+P0037,Migration Portail Pinnacle,,S. Martin,2026-11-13,2027-10-28,Planned,0,CHF,France,94417,2025-03-07,info@globalbank.com
+P0038,Consolidation Infra Ripple,Alpine Logistics,K. Johnson,2025-10-27,2026-03-27,Completed,165749.3,eur,Switzerland,3283,2025-02-28,sans-arobase.com
+P0039,Audit Support Zenith,Milano Design Studio,M. Schmidt,2025-10-16,2026-10-09,On Hold,181714.38,MGA,Italy,305,2025-02-06,ciao@milanodesign.it
+P0040,Sécurisation Cloud Juniper,Milano Design Studio,L. Rossi,2025-01-23,,Completed,173147.94,MGA,Italy,58428,2025-07-05,ciao@milanodesign.it
+P0041,Consolidation Facturation Prism,EnergyNova,K. Johnson,2025-07-27,2025-07-08,Planned,182670.73,CHF,Spain,25135,2025-08-17,sans-arobase.com
+P0042,Extension Datawarehouse Lumen,EnergyNova,K. Johnson,2025-11-09,2026-05-28,On Hold,148464.82,MGA,Spain,17099,2025-06-07,contact@energynova.es
+P0043,Sécurisation Facturation Quasar,Global Bank Corp,J. Dupont,2025-02-02,2025-10-26,On Hold,217536.95,MGA,France,84602,2025-05-21,info@globalbank.com
+P0044,Extension Datawarehouse Mosaic,Retail Plus,R. Fontaine,2026-04-18,2027-02-13,Completed,40089.92,USD,United Kingdom,175250,2025-01-05,support@retailplus.co.uk
+P0045,Extension Réseau Cobalt,BeneluxWorks,M. Schmidt,2025-03-04,2026-04-07,Completed,146188.33,USD,Belgium,7129,2026-03-21,office@beneluxworks.be
+P0046,Intégration Facturation Nova,Northwind Traders,P. Andrianina,2026-05-28,2027-02-06,On Hold,6143.94,CHF,United States,35058,2026-02-18,sales@northwind.us
+P0066,Optimisation Datawarehouse Talon,Smart One ERP,S. Martin,2025-05-24,2025-09-26,Planned,81462.6,EUR,Madagascar,689,2025-11-10,contact@smartone.mg
+P0048,Sécurisation Facturation Prism,MedTech Solutions,K. Johnson,2024-04-03,2024-09-12,Planned,116701.95,JPY,Germany,04633312,2025-12-17,hello@medtech-sol.com
+P0049,Déploiement CRM Delta,BeneluxWorks,P. Andrianina,2025-01-20,2025-04-24,Completed,9685.56,USD,Belgium,72,2026-06-01,office@beneluxworks.be
+P0050,Optimisation Portail Meridian,MedTech Solutions,A. Randria,2026-01-20,2027-01-29,Planned,96922.15,GBP,Germany,89090,2026-11-09,hello@medtech-sol.com
+P0051,Modernisation Support Vertex,Global Bank Corp,J. Dupont,2024-04-08,2025-04-06,Planned,107110.01,MGA,France,18472,2025-07-30,info@globalbank.com
+P0052,Sécurisation Réseau Sable,Smart One ERP,J. Dupont,2026-05-11,2027-04-24,Completed,167308.33,GBP,Madagascar,992,2025-10-28,invalid-email
+P0053,Consolidation CRM Vector,Global Bank Corp,J. Dupont,2024-08-29,2024-03-15,Planned,197266.22,MGA,France,39348,2025-07-26,info@globalbank.com
+P0054,Consolidation CRM Nectar,Alpine Logistics,A. Randria,2025-08-27,2025-11-27,On Hold,139294.0,JPY,Switzerland,7530,2025-01-14,info@alpinelog.ch
+P0055,Audit Réseau Cypher,Global Bank Corp,J. Dupont,2026-10-08,2027-01-02,Planned,195983.92,EUR,France,14374,2025-09-28,info@globalbank.com
+P0056,Customer Portal Revamp v2,BeneluxWorks,A. Randria,2024-07-23,2024-10-30,Planned,213800.93,GBP,Belgium,5611,2025-02-16,office@beneluxworks.be
+P0057,Modernisation Infra Prism,Smart One ERP,S. Martin,2024-12-15,2025-06-11,In Progress,224159.27,CHF,Madagascar,415,2025-12-17,contact@smartone.mg
+P0058,Optimisation Datawarehouse Xanadu,MedTech Solutions,R. Fontaine,2026-03-31,2026-10-31,Planned,71599.11,MGA,Germany,76212,2026-12-14,hello@medtech-sol.com
+P0059,Déploiement Support Cypher,Smart One ERP,N. Rakoto,2024-07-31,2025-03-11,In Progress,123255.34,CHF,Madagascar,729,2026-01-24,contact@smartone.mg
+P0060,Intégration API Lumen,Alpine Logistics,M. Schmidt,2025/02/30,2025-02-23,Cancelled,123354.52,MGA,Switzerland,6447264,2025-03-06,info@alpinelog.ch
+P0061,Customer Portal Revamp,EnergyNova,T. Meyer,2024-01-26,2025-01-30,Completed,193044.54,CHF,Spain,93588,2026-12-06,contact@energynova.es
+P0062,Modernisation CRM Halcyon,Milano Design Studio,L. Rossi,2026-06-05,2027-05-19,Planned,123072.77,MGA,Italy,28900,2026-10-21,ciao@milanodesign.it
+P0063,Consolidation Datawarehouse Quasar,MedTech Solutions,M. Schmidt,2026-08-19,2027-05-09,Cancelled,23341.98,MGA,Germany,53540,2026-06-04,hello@medtech-sol.com
+P0064,Intégration Support Juniper,Retail Plus,L. Rossi,2026-02-14,2026-09-18,Cancelled,24313.5,MGA,United Kingdom,971775,2025-05-02,support@retailplus.co.uk
+P0065,Intégration Infra Falcon,BeneluxWorks,P. Andrianina,2024-07-29,2025-03-02,Planned,13778.82,CHF,Belgium,0199,2026-02-12,office@beneluxworks.be
+P0066,Audit CRM Quasar,EnergyNova,R. Fontaine,2025-02-27,2026-02-07,Cancelled,237837.01,GBP,Spain,03758,2026-09-27,contact@energynova.es
+P0067,,Milano Design Studio,R. Fontaine,2026-01-14,2027-01-25,On Hold,32935.72,USD,Italy,05548,2026-06-19,ciao@milanodesign.it
+P0068,Refonte Facturation Falcon,Alpine Logistics,R. Fontaine,2024-04-03,2024-07-06,Planned,39410.05,MGA,Switzerland,1493,2025-07-12,info@alpinelog.ch
+P0069,Refonte Infra Vireo,Global Bank Corp,L. Rossi,2025-03-17,2025-11-16,On Hold,180613.04,EUR,France,886,2026-04-14,info@globalbank.com
+P0070,Intégration Facturation Vector,Milano Design Studio,A. Randria,2024-10-02,2025-06-24,Cancelled,134939.27,EUR,Italy,86978,2025-07-01,ciao@milanodesign.it
+P0071,Migration CRM Nimbus,Milano Design Studio,P. Andrianina,2024-09-19,2024-11-21,In Progress,166092.84,CHF,Italy,58669,2026-12-11,ciao@milanodesign.it
+P0072,Intégration CRM Willow,Retail Plus,K. Johnson,2026-03-25,2026-09-26,Completed,115947.2,USD,United Kingdom,269848,2025-11-18,support@retailplus.co.uk
+P0073,Optimisation API Lumen,DutchCloud BV,N. Rakoto,2025-02-15,2025-06-12,In Progress,180024.21,GBP,Netherlands,228851,2025-12-27,info@dutchcloud.nl
+P0001,Modernisation CRM Umbra,DutchCloud BV,T. Meyer,2026-05-04,2027-04-24,On Hold,75052.36,MGA,Netherlands,081062,2025-02-24,info@dutchcloud.nl
+P0075,Audit Cloud Cypher,Smart One ERP,M. Schmidt,31/02/2025,2026-07-29,In Progress,245965.44,GBP,Madagascar,204,2025-07-28,contact@smartone.mg
+P0076,Sécurisation ERP Nimbus,DutchCloud BV,J. Dupont,2026-01-04,2026-09-02,Planned,155946.66,CHF,Netherlands,386384,2026-12-11,info@dutchcloud.nl
+P0077,Refonte Réseau Vireo,Smart One ERP,S. Martin,2026-03-04,2026-10-13,On Hold,241629.14,EUR,Madagascar,043,2026-09-28,contact@smartone.mg
+P0078,Refonte Facturation Meridian,BeneluxWorks,N. Rakoto,2025-05-07,2025-03-27,In Progress,138920.71,CHF,Belgium,3347,2025-07-01,office@beneluxworks.be
+P0031,Sécurisation ERP Atlas,Global Bank Corp,T. Meyer,2025-07-18,2025-05-23,In Progress,34241.68,EUR,France,64842,2025-06-14,info@globalbank.com
+P0034,Déploiement Support Prism,Milano Design Studio,R. Fontaine,2024-01-12,,Completed,178873.88,USD,Italy,02590,2026-10-03,user@@mail.com
+P0081,Intégration Infra Titan,Milano Design Studio,T. Meyer,2026-10-01,2027-07-31,Completed,92730.97,GBP,Italy,83281,2026-06-02,ciao@milanodesign.it
+P0082,Extension Portail Cypher,MedTech Solutions,S. Martin,2026-04-06,2026-06-02,On Hold,59193.53,USD,Germany,55543,2026-09-26,user@mail
+P0083,Optimisation Cloud Lyric,DutchCloud BV,S. Martin,2024-01-19,2024-03-27,On Hold,114188.48,CHF,Netherlands,930561,2025-03-31,info@dutchcloud.nl
+P0084,Migration Portail Ripple,EnergyNova,T. Meyer,2025-08-02,2025-08-24,Cancelled,206416.72,GBP,Spain,88770,2025-10-31,contact@energynova.es
+P0085,Consolidation Facturation Quasar,Retail Plus,J. Dupont,2026-11-18,,Completed,46011.73,CHF,United Kingdom,801336,2025-04-17,support@retailplus.co.uk
+P0086,Consolidation Cloud Umbra,Retail Plus,J. Dupont,2024-05-06,2024-03-22,Cancelled,187988.25,USD,United Kingdom,075011,2025-02-25,support@retailplus.co.uk
+P0087,Extension Datawarehouse Atlas,MedTech Solutions,L. Rossi,2024-05-24,2025-03-24,Completed,228191.71,MGA,Germany,67665,2025-01-18,hello@medtech-sol.com
+P0088,Audit ERP Nova,Northwind Traders,N. Rakoto,2026-12-31,2027-01-13,Planned,20493.21,CHF,United States,01581,2025-10-24,sales@northwind.us
+P0089,Extension CRM Vireo,EnergyNova,R. Fontaine,2026-03-15,2026-01-27,Cancelled,98446.33,EUR,Spain,72832,2026-02-05,contact@energynova.es
+P0090,Extension CRM Quasar,DutchCloud BV,S. Martin,2024-10-22,2025-04-02,Completed,239560.95,EUR,Netherlands,882100,2026-08-10,info@dutchcloud.nl
+P0091,Audit API Ember,Milano Design Studio,L. Rossi,2026-02-21,2026-01-14,On Hold,188332.66,GBP,Italy,36822,2025-07-08,ciao@milanodesign.it
+P0092,Sécurisation Portail Lumen,Retail Plus,J. Dupont,2025-06-01,2025-09-18,Cancelled,49432.71,CHF,United Kingdom,087814,2026-11-19,support@retailplus.co.uk
+P0093,Déploiement Facturation Meridian,Global Bank Corp,N. Rakoto,2024-07-20,2024-11-08,Completed,124361.65,GBP,France,52314,2025-04-12,info@globalbank.com
+P0094,Consolidation Support Zephyr,Global Bank Corp,R. Fontaine,2025-10-12,2026-06-27,In Progress,85444.79,GBP,France,92995,2025-11-20,info@globalbank.com
+P0095,Migration Support Aurora,Northwind Traders,L. Rossi,2024-01-10,2024-06-28,In Progress,197486.73,MGA,United States,45257,2026-04-19,sales@northwind.us
+P0096,Migration ERP Lumen,BeneluxWorks,T. Meyer,2025-09-17,2026-06-03,Completed,31664.0,CHF,Belgium,1428,2025-07-21,office@beneluxworks.be
+P0097,Modernisation Facturation Prism,EnergyNova,T. Meyer,2024-06-03,2024-06-22,Planned,159748.49,CHF,Spain,96930,2026-07-19,
+P0098,Sécurisation API Cascade,EnergyNova,M. Schmidt,31/02/2025,2027-08-03,Cancelled,94625.56,USD,Spain,94278,2026-06-07,contact@energynova.es
+P0099,Intégration API Vertex,Global Bank Corp,A. Randria,2025-13-40,2026-10-09,On Hold,167356.23,CHF,France,28272,2025-10-08,info@globalbank.com
+P0100,Extension Portail Cascade,Milano Design Studio,R. Fontaine,2024-10-26,2025-11-16,Cancelled,235097.94,EUR,Italy,37314,2026-01-14,ciao@milanodesign.it
+P0101,Déploiement CRM Vector,Retail Plus,S. Martin,2024-03-01,2024-01-21,Planned,100082.81,MGA,United Kingdom,005184,2025-09-27,support@retailplus.co.uk
+P0102,Optimisation Cloud Vertex,Milano Design Studio,P. Andrianina,2024-12-22,2025-07-12,Cancelled,94497.71,EUR,Italy,84638,2026-02-20,ciao@milanodesign.it
+P0103,Extension Support Horizon,Alpine Logistics,N. Rakoto,2026-09-24,2027-06-07,Completed,6616.43,USD,Switzerland,7231,2026-06-11,info@alpinelog.ch
+P0104,Sécurisation Support Cobalt,EnergyNova,M. Schmidt,2024-11-03,2025-02-16,In Progress,93744.62,EUR,Spain,36517,2026-11-23,contact@energynova.es
+P0105,Intégration API Halcyon,BeneluxWorks,M. Schmidt,2025-03-07,2026-01-13,Pending Review,163578.51,MGA,Belgium,0302,2026-08-11,office@beneluxworks.be
+P0106,Refonte Cloud Mosaic,Milano Design Studio,T. Meyer,2024-10-02,2025-08-30,In Progress,14601.76,CHF,Italy,20242,2025-05-03,ciao@milanodesign.it
+P0107,Refonte Cloud Falcon,Northwind Traders,K. Johnson,2024-02-08,2025-02-20,Cancelled,237077.2,USD,United States,79772,2025-08-13,sales@northwind.us
+P0108,Audit API Vireo,Northwind Traders,M. Schmidt,2024-10-19,2025-08-23,Cancelled,157686.88,CHF,United States,42579,2026-08-28,sales@northwind.us
+P0109,Migration Support Umbra,Global Bank Corp,M. Schmidt,2026-02-13,2026-09-08,In Progress,31599.68,USD,France,88629,2025-04-09,info@globalbank.com
+P0110,Optimisation Infra Vector,MedTech Solutions,T. Meyer,2024-03-20,,Completed,189333.87,EUR,Germany,72980,2026-11-26,hello@medtech-sol.com
+P0111,Consolidation Facturation Atlas,Northwind Traders,A. Randria,2026-05-11,2026-11-26,Cancelled,175922.49,MGA,United States,37659,2026-12-15,user@mail
+P0112,Refonte Facturation Juniper,Milano Design Studio,K. Johnson,2026-05-21,2026-08-07,Planned,121899.6,USD,Italy,14986,2025-09-21,ciao@milanodesign.it
+P0113,Modernisation ERP Prism,Retail Plus,T. Meyer,2024-01-15,2024-11-15,Planned,33868.01,EUR,United Kingdom,635651,2025-06-08,support@retailplus.co.uk
+P0114,Audit Portail Vireo,Northwind Traders,T. Meyer,2025-06-03,2025-10-24,Closed,108772.58,GBP,United States,94636,2026-07-20,sales@northwind.us
+P0052,Sécurisation Réseau Yonder,DutchCloud BV,T. Meyer,2025-01-01,,Completed,140953.28,GBP,Netherlands,495621,2025-08-24,info@dutchcloud.nl
+P0116,Extension Facturation Titan,BeneluxWorks,T. Meyer,2024-07-24,2024-11-20,In Progress,-1500.0,GBP,Belgium,8902,2025-08-22,office@beneluxworks.be
+P0117,Audit ERP Solstice,Smart One ERP,N. Rakoto,2024-10-24,2025-07-02,Ongoing,111667.47,EUR,Madagascar,435,2025-10-29,contact@smartone.mg
+P0118,SmartOne ERP,Smart One ERP,N. Rakoto,2026-02-26,2026-09-29,Planned,165762.93,GBP,Italy,90277,2025-01-11,ciao@milanodesign.it
+P0119,Extension Facturation Vector,Retail Plus,A. Randria,2025-08-08,2025-11-25,Cancelled,0,CHF,United Kingdom,839205,2025-09-02,support@retailplus.co.uk
+P0120,Extension CRM Xanadu,Smart One ERP,P. Andrianina,2024-06-26,2024-11-24,In Progress,91516.28,MGA,Madagascar,693,2026-06-15,contact@smartone.mg
+P0121,Sécurisation ERP Prism,Smart One ERP,K. Johnson,2024-07-03,2025-04-20,Planned,182903.98,CHF,Madagascar,955,2025-10-11,contact@smartone.mg
+P0122,Intégration Portail Mosaic,Retail Plus,P. Andrianina,2025-02-02,2025-10-02,Ongoing,145852.15,GBP,United Kingdom,268181,2026-05-31,support@retailplus.co.uk
+P0123,Consolidation API Umbra,EnergyNova,K. Johnson,2024-08-27,2025-05-26,Completed,219647.7,CHF,Spain,47697,2025-09-07,contact@energynova.es
+P0124,Déploiement CRM Falcon,Alpine Logistics,A. Randria,,2027-06-07,On Hold,123082.69,GBP,Switzerland,1633,2025-11-20,info@alpinelog.ch
+P0125,Extension Support Nimbus,Northwind Traders,A. Randria,2026-11-23,2027-09-03,Completed,176700.55,GBP,United States,34165,2025-03-19,sales@northwind.us
+P0126,Optimisation Cloud Ember,DutchCloud BV,S. Martin,2025-06-11,2025-05-13,In Progress,58548.7,CHF,Netherlands,423733,2025-09-05,info@dutchcloud.nl
+P0127,Cloud Migration Ph.1,EnergyNova,L. Rossi,2025-04-14,2025-08-05,In Progress,209902.0,GBP,Spain,21117,2026-09-21,contact@energynova.es
+P0128,Smart-One ERP,Smart One ERP,S. Martin,2024-03-27,2024-12-08,Cancelled,157063.53,MGA,Madagascar,947,2025-07-07,contact@smartone.mg
+P0129,Consolidation Cloud Orion,DutchCloud BV,N. Rakoto,2026-03-25,2026-07-26,Completed,36420.26,CHF,Netherlands,678085,2026-02-08,info@dutchcloud.nl
+P0130,Déploiement Réseau Quartz,MedTech Solutions,T. Meyer,2024-09-03,2025-09-05,On Hold,117717.29,EUR,Germany,03691,2025-11-30,hello@medtech-sol.com
+P0131,Sécurisation Portail Titan,Alpine Logistics,T. Meyer,31/02/2025,2025-09-28,Cancelled,69398.01,GBP,Switzerland,7955,2025-07-08,info@alpinelog.ch
+P0132,Déploiement CRM Horizon,BeneluxWorks,S. Martin,2025-03-07,2025-10-17,On Hold,94444.11,MGA,Belgium,4729,2025-05-15,office@beneluxworks.be
+P0133,Migration Datawarehouse Quasar,Milano Design Studio,K. Johnson,2024-07-23,2025-08-06,In Progress,-1500.0,CHF,Italy,66322,2026-04-30,ciao@milanodesign.it
+P0134,Optimisation Cloud Pinnacle,Smart One ERP,M. Schmidt,,2027-02-02,In Progress,248912.63,CHF,Madagascar,857,2025-11-04,contact@smartone.mg
+P0135,Modernisation Portail Falcon,EnergyNova,J. Dupont,,2024-11-06,Cancelled,174183.08,EUR,Spain,34717,2026-04-14,user@@mail.com
+P0136,Intégration CRM Umbra,EnergyNova,T. Meyer,2025-04-28,2025-03-22,Completed,233301.92,GBP,Spain,50615,2026-11-27,contact@energynova.es
+P0137,Déploiement Réseau Lumen,Milano Design Studio,S. Martin,2024-12-23,2025-05-27,In Progress,84647.12,CHF,Italy,77169,2025-10-21,ciao@milanodesign.it
+P0138,Sécurisation API Kestrel,BeneluxWorks,S. Martin,2024-12-09,2025-11-11,In Progress,108345.04,CHF,Belgium,9611,2025-06-15,office@beneluxworks.be
+P0139,Optimisation API Orion,Alpine Logistics,K. Johnson,2025-10-04,2024-03-15,Planned,179056.2,CHF,Switzerland,6475,2026-08-25,info@alpinelog.ch
+P0140,Smart One Enterprise,Smart One ERP,M. Schmidt,2026-04-27,2026-07-31,On Hold,214281.9,USD,Netherlands,341326,2025-04-16,
+P0141,Intégration Datawarehouse Nimbus,Global Bank Corp,A. Randria,2026-08-27,2027-06-13,Planned,11459.4,MGA,France,81149,2025-06-09,
+P0142,Migration Infra Kestrel,Global Bank Corp,L. Rossi,2025-09-25,2026-01-30,On Hold,185710.34,MGA,France,22820,2025-02-05,info@globalbank.com
+P0143,Refonte Cloud Opal,Alpine Logistics,T. Meyer,2026-09-02,2027-05-09,Completed,234040.11,N/A,Switzerland,7282,2026-08-29,info@alpinelog.ch
+P0144,Migration API Opal,Milano Design Studio,T. Meyer,2026-06-09,2027-03-14,On Hold,80867.03,GBP,Italy,78317,2025-11-12,ciao@milanodesign.it
+P0145,Modernisation ERP Mosaic,Alpine Logistics,K. Johnson,2025-06-16,2025-09-13,On Hold,7586.18,CHF,Switzerland,2547,2026-07-02,user@mail
+P0146,Optimisation Infra Nimbus,Smart One ERP,A. Randria,2026-09-04,2027-02-14,On Hold,192637.95,GBP,Madagascar,4,2026-07-16,contact@smartone.mg
+P0147,Extension Portail Meridian,Alpine Logistics,P. Andrianina,2026-04-23,2027-02-14,In Progress,101714.26,USD,Switzerland,6634,2025-03-23,info@alpinelog.ch
+P0148,Refonte Support Vector,Northwind Traders,K. Johnson,2026-11-24,2027-10-13,In Progress,74745.83,CHF,United States,46312,2025-05-20,sales@northwind.us
+P0149,Modernisation Infra Summit,EnergyNova,R. Fontaine,2026-07-21,2024-03-15,Planned,71672.86,CHF,Spain,73502,2025-02-20,contact@energynova.es
+P0150,Extension Support Willow,DutchCloud BV,K. Johnson,2025-01-15,2025-03-18,Planned,,MGA,Netherlands,031207,2025-08-11,info@dutchcloud.nl
+P0151,Customer Portal - Revamp,Alpine Logistics,S. Martin,2025-09-30,2026-06-22,On Hold,118602.69,EUR,Switzerland,5120,2025-09-30,info@alpinelog.ch
+P0152,Optimisation Infra Cascade,Northwind Traders,L. Rossi,2026-08-20,2026-11-30,Planned,224446.25,GBP,United States,60136,2025-08-02,sales@northwind.us
+P0153,Extension ERP Prism,Retail Plus,J. Dupont,2025-02-11,2025-10-14,Planned,132679.08,USD,United Kingdom,764520,2026-07-17,support@retailplus.co.uk
+P0154,Modernisation CRM Nova,DutchCloud BV,K. Johnson,2025-06-02,2026-02-13,Pending Review,53687.29,EUR,Netherlands,313650,2025-06-21,info@dutchcloud.nl
+P0155,Déploiement Support Summit,EnergyNova,L. Rossi,2024-09-02,,Completed,7187.81,EUR,Spain,97925,2025-04-02,contact@energynova.es
+P0156,Cloud Migration - Phase1,Retail Plus,N. Rakoto,2026-10-20,2026-12-15,In Progress,87913.41,EUR,United Kingdom,8680,2026-05-15,support@retailplus.co.uk
+P0157,Optimisation Datawarehouse Pinnacle,Retail Plus,L. Rossi,2025-12-12,2026-08-03,Completed,0,MGA,United Kingdom,569998808,2026-07-27,support@retailplus.co.uk
+P0158,Migration CRM Prism,EnergyNova,N. Rakoto,2026-09-30,2027-01-15,Cancelled,50723.55,GBP,Spain,770,2025-06-14,contact@energynova.es
+P0159,Consolidation Portail Opal,Global Bank Corp,K. Johnson,2024-11-13,2025-07-11,Cancelled,205757.55,CHF,France,57086,2025-07-09,info@globalbank.com
+P0160,,Smart One ERP,L. Rossi,2026-01-15,2026-12-08,Cancelled,83570.05,EUR,Madagascar,863,2026-06-21,contact@smartone.mg
+P0160,Audit Infra Pinnacle,BeneluxWorks,K. Johnson,2025-04-10,2025-03-10,Cancelled,84037.01,GBP,Belgium,1181,2025-02-14,office@beneluxworks.be
+P0162,Migration API Summit,MedTech Solutions,J. Dupont,2024-03-05,2024-06-26,In Progress,123915.72,EUR,Germany,09678,2026-10-01,hello@medtech-sol.com
+P0163,Modernisation Cloud Cobalt,Milano Design Studio,L. Rossi,2024-04-10,2024-10-24,Completed,153458.64,EUR,Italy,03717,2026-10-17,ciao@milanodesign.it
+P0164,Extension Datawarehouse Juniper,Smart One ERP,A. Randria,2026-05-01,2026-11-15,Completed,206792.53,GBP,Madagascar,801,2025-11-08,contact@smartone.mg
+P0165,Audit Portail Titan,Global Bank Corp,J. Dupont,2026-11-29,2027-01-27,In Progress,182667.12,CHF,France,63383,2026-08-07,info@globalbank.com
+P0166,Sécurisation ERP Kestrel,MedTech Solutions,J. Dupont,2026-04-30,2027-05-27,Cancelled,0,CHF,Germany,57612,2025-07-04,hello@medtech-sol.com
+P0167,Migration Datawarehouse Halcyon,DutchCloud BV,M. Schmidt,2025-13-40,2027-04-30,On Hold,135805.62,CHF,Netherlands,755855,2025-07-25,info@dutchcloud.nl
+P0168,Refonte Portail Titan,Northwind Traders,T. Meyer,2025-05-07,2024-03-15,Planned,57412.39,eur,United States,45776,2025-01-01,sans-arobase.com
+P0169,Extension Cloud Vertex,Smart One ERP,M. Schmidt,2024-02-03,2024-11-04,Pending Review,248385.94,GBP,Madagascar,043,2025-08-08,contact@smartone.mg
+P0170,Extension Support Meridian,Alpine Logistics,T. Meyer,,2026-05-08,Planned,141299.16,CHF,Switzerland,2107,2025-12-31,info@alpinelog.ch
+P0171,Intégration Facturation Umbra,MedTech Solutions,N. Rakoto,2025-06-26,2026-01-09,In Progress,66214.94,GBP,Germany,41969,2026-02-16,hello@medtech-sol.com
+P0172,Migration Portail Juniper,Global Bank Corp,R. Fontaine,2026-09-15,2026-12-22,Completed,,CHF,France,19409,2026-01-26,info@globalbank.com
+P0173,Consolidation Réseau Halcyon,Global Bank Corp,P. Andrianina,2025-11-15,2026-05-22,Planned,107047.82,EUR,France,39060,2025-11-09,info@globalbank.com
+P0174,Intégration CRM Horizon,DutchCloud BV,N. Rakoto,2025-10-15,2026-07-28,Planned,41647.1,CHF,Netherlands,320679,2026-08-13,info@dutchcloud.nl
+P0175,Audit Portail Opal,DutchCloud BV,K. Johnson,2025-03-30,2025-11-16,Planned,197660.23,USD,Netherlands,251790,2026-04-18,info@dutchcloud.nl
+P0176,Refonte Réseau Nectar,Northwind Traders,T. Meyer,2024-10-08,2024-03-15,Planned,111450.32,USD,United States,27837,2026-02-09,sales@northwind.us
+P0177,Modernisation Portail Pinnacle,Milano Design Studio,L. Rossi,2026-12-09,2027-04-24,In Progress,-1500.0,MGA,Italy,59116,2026-03-10,user@mail
+P0178,Optimisation API Cobalt,Alpine Logistics,S. Martin,,2025-07-18,Completed,150499.9,EUR,Switzerland,4259,2026-02-08,info@alpinelog.ch
+P0179,Sécurisation ERP Meridian,Milano Design Studio,L. Rossi,2026-06-21,2026-07-23,In Progress,53922.88,GBP,Italy,21103,2025-11-20,
+P0180,Migration Facturation Xanadu,MedTech Solutions,J. Dupont,2024-01-29,2024-08-01,Completed,79753.92,MGA,Germany,05383,2025-07-28,hello@medtech-sol.com

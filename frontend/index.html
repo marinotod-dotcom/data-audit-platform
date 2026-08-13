@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plateforme d'audit de qualité des données</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📊 Plateforme d'audit de qualité des données</h1>
+    <p class="subtitle">Complétude · Exactitude · Cohérence · Unicité · Actualité</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Étape 1 : Upload -->
+    <section id="upload-section" class="card">
+      <h2>1. Charger un fichier CSV</h2>
+      <div class="upload-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".csv" hidden />
+        <p>Glissez-déposez un fichier CSV ici, ou</p>
+        <button id="browse-btn" class="btn btn-primary">Choisir un fichier</button>
+        <p id="selected-filename" class="muted"></p>
+      </div>
+      <div id="validation-output"></div>
+      <button id="upload-btn" class="btn btn-primary" disabled>Valider et charger</button>
+    </section>
+
+    <!-- Étape 2 : Config + lancer l'audit -->
+    <section id="config-section" class="card hidden">
+      <h2>2. Configuration de l'audit</h2>
+      <div class="config-grid">
+        <label>Seuil d'actualité (jours) :
+          <input type="number" id="freshness-threshold" value="90" min="1" />
+        </label>
+        <label>Seuil fuzzy matching (%) :
+          <input type="number" id="fuzzy-threshold" value="80" min="1" max="100" />
+        </label>
+      </div>
+      <button id="run-audit-btn" class="btn btn-success">Lancer l'audit complet</button>
+    </section>
+
+    <!-- Étape 3 : Dashboard -->
+    <section id="dashboard-section" class="card hidden">
+      <h2>3. Résultats de l'audit</h2>
+
+      <div class="global-score-box">
+        <div class="score-circle" id="global-score-circle">
+          <span id="global-score-value">--</span>
+        </div>
+        <div>
+          <p class="score-label">Score global</p>
+          <p id="global-interpretation" class="interpretation">--</p>
+        </div>
+      </div>
+
+      <div class="dimension-bars" id="dimension-bars"></div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- Étape 4 : Détail des anomalies -->
+    <section id="anomalies-section" class="card hidden">
+      <h2>4. Détail des anomalies</h2>
+      <div class="tabs" id="dimension-tabs"></div>
+      <div id="anomalies-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Prototype d'audit de qualité des données — FastAPI + Pandas + RapidFuzz</p>
+  </footer>
+
+  <script>
+    // URL de l'API backend (le backend est exposé sur le port 8000 par docker-compose).
+    window.API_BASE_URL = "http://localhost:8000";
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
