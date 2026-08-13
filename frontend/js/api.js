@@ -8,6 +8,7 @@ async function apiValidateFile(file) {
   const res = await fetch(`${API_BASE_URL}/api/datasets/validate`, {
     method: "POST",
     body: formData,
+    credentials: "include",
   });
   return res.json();
 }
@@ -18,6 +19,7 @@ async function apiUploadFile(file) {
   const res = await fetch(`${API_BASE_URL}/api/datasets/upload`, {
     method: "POST",
     body: formData,
+    credentials: "include",
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -30,6 +32,7 @@ async function apiRunAudit(datasetId, options = {}) {
   const res = await fetch(`${API_BASE_URL}/api/audit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    credentials: "include",
     body: JSON.stringify({
       dataset_id: datasetId,
       freshness_threshold_days: options.freshnessThresholdDays,
@@ -44,6 +47,6 @@ async function apiRunAudit(datasetId, options = {}) {
 }
 
 async function apiGetAudit(auditId) {
-  const res = await fetch(`${API_BASE_URL}/api/audit/${auditId}`);
+  const res = await fetch(`${API_BASE_URL}/api/audit/${auditId}`, { credentials: "include" });
   return res.json();
-}
+} 
