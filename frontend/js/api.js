@@ -10,6 +10,10 @@ async function apiValidateFile(file) {
     body: formData,
     credentials: "include",
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail?.message || "Échec de la validation du fichier");
+  }
   return res.json();
 }
 
@@ -48,5 +52,9 @@ async function apiRunAudit(datasetId, options = {}) {
 
 async function apiGetAudit(auditId) {
   const res = await fetch(`${API_BASE_URL}/api/audit/${auditId}`, { credentials: "include" });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail?.message || "Échec de la récupération de l'audit");
+  }
   return res.json();
-} 
+}

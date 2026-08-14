@@ -1,150 +1,448 @@
+/* ============================================================
+   Layout statique géré par Tailwind dans index.html.
+   Charte : monochrome "ink" assumé — aucune couleur de statut,
+   la hiérarchie se lit par le poids, le remplissage et l'icône,
+   jamais par la teinte. Ce fichier couvre : le wizard horizontal,
+   les éléments signature (crochets, pilules, illustration), et
+   les composants pilotés en dur par dashboard.js / upload.js.
+   ============================================================ */
+
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f4f6fb;
-  --card-bg: #ffffff;
-  --border: #e2e8f0;
-  --text: #1e293b;
-  --muted: #64748b;
+  --ink-950:#000000; --ink-900:#111111; --ink-800:#181818; --ink-700:#222222;
+  --ink-600:#333333; --ink-500:#555555; --ink-400:#777777; --ink-300:#999999;
+  --ink-200:#cccccc; --ink-100:#e5e5e5; --ink-50: #f7f7f6; --white:#ffffff;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 45px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.05);
 }
 
 * { box-sizing: border-box; }
 
-body {
+/* ============================================================
+   LAYOUT RACINE — body en colonne plein écran (dvh pour mobile),
+   header en hauteur naturelle, le scroll se fait DANS .stage /
+   .step-slide, jamais sur html/body. C'est ça qui empêche le
+   header de disparaître et évite d'avoir à dézoomer.
+   ============================================================ */
+html, body {
+  height: 100%;
+  height: 100dvh;              /* plus fiable que 100vh sur mobile */
   margin: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  overflow: hidden;            /* pas de scroll de page : tout scroll est interne */
+  -webkit-font-smoothing: antialiased;
 }
 
-.topbar {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  padding: 28px 24px;
-  text-align: center;
-}
-.topbar h1 { margin: 0 0 6px; font-size: 1.6rem; }
-.subtitle { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px 16px 60px;
-}
-
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-.card h2 { margin-top: 0; font-size: 1.15rem; }
-.hidden { display: none; }
-
-.upload-zone {
-  border: 2px dashed var(--border);
-  border-radius: 10px;
-  padding: 32px;
-  text-align: center;
-  transition: border-color 0.2s, background 0.2s;
-}
-.upload-zone.dragover { border-color: var(--primary); background: #eff6ff; }
-
-.btn {
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  font-weight: 600;
-  transition: opacity 0.15s;
-}
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-primary { background: var(--primary); color: white; }
-.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-.btn-success { background: var(--success); color: white; }
-.btn-success:hover:not(:disabled) { opacity: 0.9; }
-
-.muted { color: var(--muted); font-size: 0.9rem; }
-
-#validation-output { margin: 16px 0; }
-.validation-box {
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  font-size: 0.9rem;
-}
-.validation-box.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
-.validation-box.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-.validation-box.warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-.validation-box ul { margin: 6px 0 0; padding-left: 20px; }
-
-.config-grid {
+body {
   display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-.config-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--muted); }
-.config-grid input {
-  padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; width: 140px;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.global-score-box {
+/* Wrappers structurels (body > div.grid > div.flex.flex-col dans index.html) :
+   un item flex/grid a "min-height: auto" par défaut, donc s'il n'a pas
+   min-height:0, il grandit pour contenir tout son contenu ("blowout") au
+   lieu de rester à h-full — et avec html/body en overflow:hidden, le
+   dépassement est juste coupé, sans scrollbar nulle part. C'est LA cause
+   du bug "impossible de scroller dans la card". */
+body > .grid.grid-cols-1.h-full {
+  min-height: 0;
+}
+body > .grid.grid-cols-1.h-full > .flex.flex-col.h-full.min-w-0 {
+  min-height: 0;
+}
+
+/* Header racine (adaptez le sélecteur si besoin : .app-header, .topbar…) */
+header,
+.app-header,
+.topbar {
+  flex: 0 0 auto;               /* hauteur naturelle, ne rétrécit/disparaît jamais */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+}
+
+:focus-visible { outline: 2px solid var(--ink-950); outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+.logo-mark { color: var(--ink-950); display: inline-flex; width: 18px; height: 18px; flex-shrink: 0; }
+.logo-mark svg { width: 100%; height: 100%; }
+
+.dim-legend-item { display: flex; align-items: center; gap: 9px; }
+.dim-legend-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--ink-300); flex-shrink: 0; }
+
+/* ============================================================
+   ACCENT CROCHETS — élément signature, utilisé avec parcimonie
+   ============================================================ */
+.bracket {
+  position: relative;
+  display: inline-block;
+  padding: 0 10px;
+}
+.bracket::before,
+.bracket::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 8px;
+  border: 2px solid var(--ink-950);
+}
+.bracket::before {
+  left: -2px;
+  border-right: none;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+.bracket::after {
+  right: -2px;
+  border-left: none;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* ============================================================
+   STAGE — carousel horizontal, une étape = un écran plein.
+   Prend TOUT l'espace restant sous le header (flex: 1) et ne
+   scrolle jamais lui-même verticalement : c'est .step-slide
+   qui porte le scroll interne de chaque carte.
+   ============================================================ */
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;                /* CRUCIAL en flexbox : sans ça, le contenu
+                                    haut pousse le parent au lieu de scroller */
+  display: flex;
+  overflow-x: hidden;            /* le carousel gère son scroll-x via snap/JS */
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.stage::-webkit-scrollbar { display: none; }
+
+.step-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;                 /* même règle : autorise le scroll interne */
+  scroll-snap-align: start;
+  overflow-y: auto;              /* <- LE scroll vertical vit ici */
+  -webkit-overflow-scrolling: touch;
+  padding: 48px 24px 40px;
+}
+
+.step-slide-inner {
+  max-width: 520px;
+  max-height: 100%;              /* ne dépasse jamais la hauteur du slide */
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--ink-100);
+  border-radius: 18px;
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+  overflow-y: auto;              /* <- la card elle-même scrolle si son contenu déborde */
+  -webkit-overflow-scrolling: touch;
+  animation: slideIn 420ms var(--ease-out-expo) both;
+}
+
+.step-slide-inner--wide {
+  max-width: 780px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { scroll-behavior: auto; }
+  .step-slide-inner { animation: none; }
+}
+
+/* ============================================================
+   ILLUSTRATION — ligne fine, décorative
+   ============================================================ */
+.hero-illustration {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+
+/* ============================================================
+   STEPPER
+   ============================================================ */
+.stepper-item {
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  color: var(--ink-300);
+  cursor: not-allowed;
+  white-space: nowrap;
+  transition: color 200ms var(--ease-out-expo);
 }
-.score-circle {
-  width: 100px; height: 100px; border-radius: 50%;
+.stepper-item.is-reachable { color: var(--ink-500); cursor: pointer; }
+.stepper-item.is-reachable:hover { color: var(--ink-950); }
+.stepper-item.is-active { color: var(--ink-950); }
+
+.stepper-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem; font-weight: 700; color: white;
-  background: conic-gradient(var(--primary) 0deg, var(--primary) 0deg);
-  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; font-weight: 500; flex-shrink: 0;
+  transition: background 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo), border-color 200ms var(--ease-out-expo);
 }
-.score-label { margin: 0; color: var(--muted); font-size: 0.9rem; }
-.interpretation { margin: 4px 0 0; font-size: 1.3rem; font-weight: 700; }
+.stepper-item.is-active .stepper-dot { background: var(--ink-950); color: var(--white); border-color: var(--ink-950); }
 
-.dimension-bars { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-.dim-row { display: flex; align-items: center; gap: 12px; }
-.dim-name { width: 120px; font-size: 0.9rem; font-weight: 600; }
-.dim-track { flex: 1; height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; }
-.dim-fill { height: 100%; border-radius: 7px; transition: width 0.4s ease; }
-.dim-score { width: 50px; text-align: right; font-size: 0.9rem; font-weight: 600; }
+.stepper-text { font-size: 13px; font-weight: 500; }
+.stepper-line { flex: 0 0 32px; height: 1px; background: var(--ink-100); margin: 0 12px; }
 
+@media (max-width: 640px) {
+  .stepper-text { display: none; }
+  .stepper-line { flex-basis: 16px; margin: 0 6px; }
+}
+
+/* ============================================================
+   UPLOAD ZONE
+   ============================================================ */
+.upload-zone {
+  border: 1.5px dashed var(--ink-200);
+  border-radius: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  transition: border-color 200ms var(--ease-out-expo), background 200ms var(--ease-out-expo);
+}
+.upload-zone.dragover { border-color: var(--ink-950); background: var(--ink-50); }
+
+.upload-icon {
+  display: inline-flex;
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--ink-50);
+  color: var(--ink-500);
+  margin-bottom: 14px;
+}
+.upload-icon svg { width: 20px; height: 20px; }
+
+.upload-hint { font-size: 13px; color: var(--ink-500); margin-bottom: 16px; }
+.muted { color: var(--ink-500); font-size: 13px; margin-top: 8px; }
+
+/* ============================================================
+   BUTTONS — pilules, comme la référence
+   ============================================================ */
+.btn {
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo),
+              transform 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo), opacity 180ms var(--ease-out-expo);
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+.btn-primary { background: var(--ink-950); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--ink-800); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0,0,0,0.16); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+.btn-secondary { background: var(--white); color: var(--ink-900); border-color: var(--ink-200); }
+.btn-secondary:hover:not(:disabled) { background: var(--ink-50); border-color: var(--ink-300); transform: translateY(-1px); }
+.btn-secondary:active:not(:disabled) { transform: translateY(0); }
+
+/* ============================================================
+   VALIDATION
+   ============================================================ */
+#validation-output { margin: 18px 0; display: flex; flex-direction: column; gap: 8px; }
+
+.validation-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--ink-100);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--white);
+  animation: fadeUp 320ms var(--ease-out-expo) both;
+}
+.validation-box .vb-icon { flex-shrink: 0; width: 16px; height: 16px; margin-top: 1px; color: var(--ink-950); }
+.validation-box .vb-icon svg { width: 100%; height: 100%; }
+.validation-box .vb-body { flex: 1; min-width: 0; }
+.validation-box .vb-title { font-weight: 600; }
+.validation-box.error   { background: var(--ink-50); }
+.validation-box.warning .vb-icon { color: var(--ink-500); }
+.validation-box ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-600); }
+.validation-box ul li { margin-top: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   CONFIG
+   ============================================================ */
+.config-grid { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 28px; }
+.config-grid label { display: flex; flex-direction: column; gap: 9px; }
+.config-label-text {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: 12px; color: var(--ink-500); font-weight: 500;
+}
+.config-label-unit {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; color: var(--ink-300); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.config-grid input {
+  padding: 9px 14px; border: 1px solid var(--ink-200); border-radius: 999px; width: 150px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px; color: var(--ink-950); background: var(--white);
+  transition: border-color 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+}
+.config-grid input:focus-visible { border-color: var(--ink-950); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); outline: none; }
+
+/* ============================================================
+   SCORE
+   ============================================================ */
+.global-score-box { display: flex; align-items: center; gap: 26px; }
+
+.score-circle {
+  position: relative;
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  animation: fadeUp 500ms var(--ease-out-expo) both;
+  transition: background 700ms var(--ease-out-expo);
+  background: conic-gradient(var(--ink-100) 0deg, var(--ink-100) 360deg);
+}
+.score-circle::before {
+  content: "";
+  position: absolute; inset: 11px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.score-circle span {
+  position: relative; z-index: 1;
+  font-family: "Bricolage Grotesque", Inter, sans-serif;
+  font-size: 25px; font-weight: 700; letter-spacing: -0.01em;
+}
+
+.score-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+.interpretation { margin-top: 5px; font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 23px; font-weight: 700; }
+
+/* ============================================================
+   DIMENSION BARS
+   ============================================================ */
+.dimension-bars { display: flex; flex-direction: column; gap: 18px; }
+.dim-row { display: flex; align-items: center; gap: 16px; }
+.dim-name { width: 110px; font-size: 13px; font-weight: 500; flex-shrink: 0; color: var(--ink-700); }
+.dim-track { flex: 1; height: 6px; background: var(--ink-100); border-radius: 999px; overflow: hidden; }
+.dim-fill { height: 100%; border-radius: 999px; background: var(--ink-950); width: 0%; transition: width 800ms var(--ease-out-expo); }
+.dim-score { width: 46px; text-align: right; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+
+/* ============================================================
+   STATS GRID
+   ============================================================ */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  gap: 1px;
+  background: var(--ink-100);
+  border: 1px solid var(--ink-100);
+  border-radius: 14px;
+  overflow: hidden;
 }
-.stat-box {
-  background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
-  padding: 14px; text-align: center;
-}
-.stat-value { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
-.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.stat-box { background: var(--white); padding: 18px 16px; text-align: center; transition: background 180ms var(--ease-out-expo); }
+.stat-box:hover { background: var(--ink-50); }
+.stat-value { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+.stat-label { font-size: 11px; color: var(--ink-500); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
 
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--ink-100); padding-bottom: 18px; }
 .tab-btn {
-  padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border);
-  background: white; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+  padding: 7px 15px; border-radius: 999px; border: 1px solid var(--ink-200); background: var(--white);
+  cursor: pointer; font-size: 12px; font-weight: 600; color: var(--ink-950);
+  transition: background 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
 }
-.tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+.tab-btn:hover { background: var(--ink-50); transform: translateY(-1px); }
+.tab-btn.active { background: var(--ink-950); color: var(--white); border-color: var(--ink-950); }
+.tab-btn .tab-count { font-family: "JetBrains Mono", monospace; opacity: 0.6; margin-left: 3px; }
+
+/* ============================================================
+   ANOMALIES — la sévérité se lit au remplissage de l'icône,
+   jamais à la couleur (charte monochrome). Zone scrollable
+   indépendante à l'intérieur de sa card.
+   ============================================================ */
+.anomalies-scroll {
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
 .anomaly-item {
-  border: 1px solid var(--border); border-left: 4px solid var(--warning);
-  border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; font-size: 0.87rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--ink-100);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  background: var(--white);
+  animation: fadeUp 360ms var(--ease-out-expo) both;
+  transition: border-color 180ms var(--ease-out-expo), background 180ms var(--ease-out-expo);
 }
-.anomaly-item.high { border-left-color: var(--danger); }
-.anomaly-item.medium { border-left-color: var(--warning); }
-.anomaly-item.low { border-left-color: var(--muted); }
-.anomaly-rule { font-weight: 700; margin-bottom: 3px; }
-.anomaly-meta { color: var(--muted); font-size: 0.8rem; }
+.anomaly-item:hover { background: var(--ink-50); }
+.anomaly-item.high { background: var(--ink-50); }
 
-footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; }
+.sev-icon { flex-shrink: 0; width: 9px; height: 9px; border-radius: 3px; margin-top: 4px; border: 1.5px solid var(--ink-950); }
+.sev-icon.high { background: var(--ink-950); }
+.sev-icon.medium { background: linear-gradient(135deg, var(--ink-950) 50%, transparent 50%); }
+.sev-icon.low { background: transparent; border-color: var(--ink-300); }
+
+.anomaly-body { flex: 1; min-width: 0; }
+.anomaly-rule { font-weight: 600; margin-bottom: 3px; }
+.anomaly-meta { color: var(--ink-500); font-size: 12px; font-family: "JetBrains Mono", monospace; }
+
+/* ============================================================
+   EMPTY STATES
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+/* ============================================================
+   TABLES (générique)
+   ============================================================ */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ink-500); background: var(--ink-50); padding: 12px; border-bottom: 1px solid var(--ink-100);
+}
+tbody td { padding: 12px; border-bottom: 1px solid var(--ink-100); }
+tbody tr:last-child td { border-bottom: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, .validation-box, .anomaly-item, .score-circle, .dim-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}

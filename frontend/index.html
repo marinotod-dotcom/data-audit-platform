@@ -4,74 +4,221 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Plateforme d'audit de qualité des données</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            950: '#000000', 900: '#111111', 800: '#181818', 700: '#222222',
+            600: '#333333', 500: '#555555', 400: '#777777', 300: '#999999',
+            200: '#cccccc', 100: '#e5e5e5', 50:  '#f7f7f6',
+          },
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
 <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <header class="topbar">
-    <h1>📊 Plateforme d'audit de qualité des données</h1>
-    <p class="subtitle">Complétude · Exactitude · Cohérence · Unicité · Actualité</p>
-  </header>
+<body class="font-sans text-ink-950 bg-ink-50 text-[14px] antialiased h-screen overflow-hidden">
+  <div class="grid grid-cols-1 h-full">
 
-  <main class="container">
+    <div class="flex flex-col h-full min-w-0">
 
-    <!-- Étape 1 : Upload -->
-    <section id="upload-section" class="card">
-      <h2>1. Charger un fichier CSV</h2>
-      <div class="upload-zone" id="drop-zone">
-        <input type="file" id="file-input" accept=".csv" hidden />
-        <p>Glissez-déposez un fichier CSV ici, ou</p>
-        <button id="browse-btn" class="btn btn-primary">Choisir un fichier</button>
-        <p id="selected-filename" class="muted"></p>
-      </div>
-      <div id="validation-output"></div>
-      <button id="upload-btn" class="btn btn-primary" disabled>Valider et charger</button>
-    </section>
+      <!-- Header -->
+      <header class="min-h-[64px] flex items-center gap-3 border-b border-ink-100 px-4 md:px-8 py-3 shrink-0 bg-ink-50">
+        <span class="logo-mark shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="16" height="16" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M5.5 9L8 11.5L12.5 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h1 class="font-display text-[19px] font-bold tracking-tight leading-snug">
+          Audit de <span class="bracket">qualité des données</span>
+        </h1>
+      </header>
 
-    <!-- Étape 2 : Config + lancer l'audit -->
-    <section id="config-section" class="card hidden">
-      <h2>2. Configuration de l'audit</h2>
-      <div class="config-grid">
-        <label>Seuil d'actualité (jours) :
-          <input type="number" id="freshness-threshold" value="90" min="1" />
-        </label>
-        <label>Seuil fuzzy matching (%) :
-          <input type="number" id="fuzzy-threshold" value="80" min="1" max="100" />
-        </label>
-      </div>
-      <button id="run-audit-btn" class="btn btn-success">Lancer l'audit complet</button>
-    </section>
+      <!-- Stepper horizontal -->
+      <nav class="flex items-center border-b border-ink-100 px-4 md:px-8 py-4 shrink-0 overflow-x-auto bg-ink-50" aria-label="Étapes de l'audit">
+        <button type="button" class="stepper-item" data-step-target="upload-section">
+          <span class="stepper-dot">01</span>
+          <span class="stepper-text">Import</span>
+        </button>
+        <span class="stepper-line"></span>
 
-    <!-- Étape 3 : Dashboard -->
-    <section id="dashboard-section" class="card hidden">
-      <h2>3. Résultats de l'audit</h2>
+        <button type="button" class="stepper-item" data-step-target="config-section" disabled>
+          <span class="stepper-dot">02</span>
+          <span class="stepper-text">Configuration</span>
+        </button>
+        <span class="stepper-line"></span>
 
-      <div class="global-score-box">
-        <div class="score-circle" id="global-score-circle">
-          <span id="global-score-value">--</span>
-        </div>
-        <div>
-          <p class="score-label">Score global</p>
-          <p id="global-interpretation" class="interpretation">--</p>
-        </div>
-      </div>
+        <button type="button" class="stepper-item" data-step-target="dashboard-section" disabled>
+          <span class="stepper-dot">03</span>
+          <span class="stepper-text">Résultats</span>
+        </button>
+        <span class="stepper-line"></span>
 
-      <div class="dimension-bars" id="dimension-bars"></div>
+        <button type="button" class="stepper-item" data-step-target="anomalies-section" disabled>
+          <span class="stepper-dot">04</span>
+          <span class="stepper-text">Anomalies</span>
+        </button>
+      </nav>
 
-      <div class="stats-grid" id="stats-grid"></div>
-    </section>
+      <!-- Stage : défilement horizontal, une étape = un écran -->
+      <main id="stage" class="stage flex-1 min-h-0 flex overflow-x-auto overflow-y-hidden">
 
-    <!-- Étape 4 : Détail des anomalies -->
-    <section id="anomalies-section" class="card hidden">
-      <h2>4. Détail des anomalies</h2>
-      <div class="tabs" id="dimension-tabs"></div>
-      <div id="anomalies-list"></div>
-    </section>
+        <!-- Étape 1 : Upload -->
+        <section id="upload-section" class="step-slide">
+          <div class="step-slide-inner">
+            <div class="mb-6 flex flex-col items-center text-center">
+              <h2 class="font-display text-2xl font-bold">Charger un fichier CSV</h2>
+              <p class="text-[13px] text-ink-400 mt-2">Sélectionnez le jeu de données à auditer.</p>
+            </div>
 
-  </main>
+            <!-- Illustration ligne fine -->
+            <svg class="hero-illustration" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="var(--ink-300)" stroke-width="1">
+                <rect x="24" y="34" width="70" height="90" rx="4" fill="var(--white)" />
+                <rect x="34" y="24" width="70" height="90" rx="4" fill="var(--white)" />
+                <line x1="48" y1="42" x2="86" y2="42" stroke="var(--ink-200)" />
+                <line x1="48" y1="54" x2="86" y2="54" stroke="var(--ink-200)" />
+                <line x1="48" y1="66" x2="76" y2="66" stroke="var(--ink-200)" />
+              </g>
+              <g stroke="var(--ink-950)" stroke-width="1.1">
+                <line x1="150" y1="30" x2="220" y2="30" />
+                <line x1="220" y1="30" x2="220" y2="110" />
+                <line x1="150" y1="30" x2="150" y2="110" />
+                <line x1="150" y1="110" x2="220" y2="110" />
+                <circle cx="170" cy="50" r="4" fill="var(--white)" />
+                <circle cx="200" cy="50" r="4" fill="var(--white)" />
+                <circle cx="185" cy="70" r="4" fill="var(--white)" />
+                <circle cx="165" cy="90" r="4" fill="var(--white)" />
+                <circle cx="205" cy="90" r="4" fill="var(--white)" />
+                <line x1="170" y1="50" x2="185" y2="70" />
+                <line x1="200" y1="50" x2="185" y2="70" />
+                <line x1="185" y1="70" x2="165" y2="90" />
+                <line x1="185" y1="70" x2="205" y2="90" />
+                <line x1="170" y1="50" x2="200" y2="50" />
+                <line x1="165" y1="90" x2="205" y2="90" />
+              </g>
+              <g stroke="var(--ink-300)" stroke-width="1">
+                <rect x="250" y="26" width="46" height="90" rx="4" fill="var(--white)" />
+                <text x="257" y="52" font-family="monospace" font-size="9" fill="var(--ink-400)" stroke="none">92%</text>
+                <text x="257" y="70" font-family="monospace" font-size="9" fill="var(--ink-400)" stroke="none">87%</text>
+                <text x="257" y="88" font-family="monospace" font-size="9" fill="var(--ink-400)" stroke="none">94%</text>
+              </g>
+            </svg>
 
-  <footer>
-    <p>Prototype d'audit de qualité des données — FastAPI + Pandas + RapidFuzz</p>
-  </footer>
+            <div class="upload-zone" id="drop-zone">
+              <input type="file" id="file-input" accept=".csv" hidden />
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 15V4M12 4L8 8M12 4L16 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 15V17.5C4 18.8807 5.11929 20 6.5 20H17.5C18.8807 20 20 18.8807 20 17.5V15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <p class="upload-hint">Glissez-déposez un fichier CSV ici, ou</p>
+              <button id="browse-btn" class="btn btn-secondary">Choisir un fichier</button>
+              <p id="selected-filename" class="muted" aria-live="polite"></p>
+            </div>
+
+            <div id="validation-output" aria-live="polite"></div>
+
+            <button id="upload-btn" class="btn btn-primary" disabled>Valider et charger</button>
+          </div>
+        </section>
+
+        <!-- Étape 2 : Config -->
+        <section id="config-section" class="step-slide hidden">
+          <div class="step-slide-inner">
+            <div class="mb-8">
+              <h2 class="font-display text-2xl font-bold">Configuration de l'audit</h2>
+              <p class="text-[13px] text-ink-400 mt-2">Ajustez les seuils avant de lancer l'analyse.</p>
+            </div>
+
+            <div class="config-grid">
+              <label>
+                <span class="config-label-text">Seuil d'actualité<span class="config-label-unit">jours</span></span>
+                <input type="number" id="freshness-threshold" value="90" min="1" />
+              </label>
+              <label>
+                <span class="config-label-text">Seuil fuzzy matching<span class="config-label-unit">%</span></span>
+                <input type="number" id="fuzzy-threshold" value="80" min="1" max="100" />
+              </label>
+            </div>
+
+            <button id="run-audit-btn" class="btn btn-primary">Lancer l'audit complet</button>
+          </div>
+        </section>
+
+        <!-- Étape 3 : Dashboard -->
+        <section id="dashboard-section" class="step-slide hidden">
+          <div class="step-slide-inner step-slide-inner--wide">
+            <div class="mb-8">
+              <h2 class="font-display text-2xl font-bold">Résultats de l'audit</h2>
+              <p class="text-[13px] text-ink-400 mt-2">Vue d'ensemble de la qualité du jeu de données.</p>
+            </div>
+
+            <div class="global-score-box">
+              <div class="score-circle" id="global-score-circle">
+                <span id="global-score-value">--</span>
+              </div>
+              <div>
+                <p class="score-label">Score global</p>
+                <p id="global-interpretation" class="interpretation">--</p>
+              </div>
+            </div>
+
+            <div class="h-px bg-ink-100 my-7"></div>
+
+            <span class="block text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-400 mb-4">Par dimension</span>
+            <div class="dimension-bars" id="dimension-bars"></div>
+
+            <div class="h-px bg-ink-100 my-7"></div>
+
+            <div class="stats-grid" id="stats-grid"></div>
+
+            <div id="recommendations-block" class="hidden">
+              <div class="h-px bg-ink-100 my-7"></div>
+              <span class="block text-[11px] font-semibold tracking-[0.08em] uppercase text-ink-400 mb-4">Recommandations</span>
+              <ul class="recommendations-list" id="recommendations-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Étape 4 : Anomalies -->
+        <section id="anomalies-section" class="step-slide hidden">
+          <div class="step-slide-inner step-slide-inner--wide">
+            <div class="mb-8">
+              <h2 class="font-display text-2xl font-bold">Détail des anomalies</h2>
+              <p class="text-[13px] text-ink-400 mt-2">Anomalies détectées, par dimension.</p>
+            </div>
+
+            <div class="tabs" id="dimension-tabs" role="tablist"></div>
+            <div id="anomalies-list" class="anomalies-scroll" aria-live="polite"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="text-center text-ink-400 text-[11px] py-2 border-t border-ink-100 shrink-0 bg-ink-50">
+        <p>Prototype d'audit de qualité des données — FastAPI + Pandas + RapidFuzz</p>
+      </footer>
+    </div>
+  </div>
 
   <script>
     // URL de l'API backend — fixée explicitement sur l'URL Cloud Shell Web Preview du backend.
@@ -80,5 +227,59 @@
   <script src="js/api.js"></script>
   <script src="js/upload.js"></script>
   <script src="js/dashboard.js"></script>
+
+  <!-- Script de présentation uniquement : pilote le stepper horizontal.
+       Ne touche à aucune logique métier ni appel API. -->
+  <script>
+    (function () {
+      const stage = document.getElementById("stage");
+      const sectionIds = ["upload-section", "config-section", "dashboard-section", "anomalies-section"];
+      const stepButtons = Array.from(document.querySelectorAll("[data-step-target]"));
+
+      function refreshReachable() {
+        sectionIds.forEach((id) => {
+          const section = document.getElementById(id);
+          const btn = document.querySelector(`[data-step-target="${id}"]`);
+          if (!section || !btn) return;
+          const reachable = !section.classList.contains("hidden");
+          btn.disabled = !reachable;
+          btn.classList.toggle("is-reachable", reachable);
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const btn = document.querySelector(`[data-step-target="${entry.target.id}"]`);
+            if (!btn) return;
+            btn.classList.toggle("is-active", entry.isIntersecting && entry.intersectionRatio > 0.55);
+          });
+        },
+        { root: stage, threshold: [0, 0.55, 1] }
+      );
+
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+
+      stepButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.stepTarget);
+          if (target && !target.classList.contains("hidden")) {
+            target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+          }
+        });
+      });
+
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new MutationObserver(refreshReachable).observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      refreshReachable();
+    })();
+  </script>
 </body>
-</html> 
+</html>

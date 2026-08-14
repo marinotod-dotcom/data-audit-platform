@@ -23,6 +23,8 @@ const STAT_LABELS = {
   total_stale_records: "Données obsolètes",
 };
 
+const SEVERITY_LABELS = { high: "Critique", medium: "Moyenne", low: "Mineure" };
+
 let lastAuditResult = null;
 
 runAuditBtn.addEventListener("click", async () => {
@@ -52,32 +54,22 @@ runAuditBtn.addEventListener("click", async () => {
   }
 });
 
-function scoreColor(score) {
-  if (score >= 90) return "#16a34a";
-  if (score >= 75) return "#2563eb";
-  if (score >= 60) return "#d97706";
-  return "#dc2626";
-}
-
 function renderDashboard(result) {
-  // Score global
+  // Score global — rendu monochrome, aucune variation de couleur par palier ;
+  // les couleurs viennent des variables CSS pour rester cohérentes avec la charte.
   const circle = document.getElementById("global-score-circle");
-  const color = scoreColor(result.global_score);
   const deg = (result.global_score / 100) * 360;
-  circle.style.background = `conic-gradient(${color} ${deg}deg, #e2e8f0 ${deg}deg)`;
+  circle.style.background = `conic-gradient(var(--ink-950) ${deg}deg, var(--ink-100) ${deg}deg)`;
   document.getElementById("global-score-value").textContent = `${result.global_score}`;
-  const interp = document.getElementById("global-interpretation");
-  interp.textContent = result.interpretation;
-  interp.style.color = color;
+  document.getElementById("global-interpretation").textContent = result.interpretation;
 
-  // Barres par dimension
+  // Barres par dimension — même couleur pour toutes les dimensions (cf. charte monochrome).
   dimensionBars.innerHTML = Object.entries(result.dimensions)
     .map(([key, dim]) => {
-      const c = scoreColor(dim.score);
       return `
         <div class="dim-row">
-          <span class="dim-name">${DIMENSION_LABELS[key] || key}</span>
-          <div class="dim-track"><div class="dim-fill" style="width:${dim.score}%;background:${c}"></div></div>
+          <span class="dim-name">${escapeHtml(DIMENSION_LABELS[key] || key)}</span>
+          <div class="dim-track"><div class="dim-fill" style="width:${dim.score}%"></div></div>
           <span class="dim-score">${dim.score}%</span>
         </div>`;
     })
@@ -94,8 +86,8 @@ function renderDashboard(result) {
     .map(
       ([key, value]) => `
       <div class="stat-box">
-        <div class="stat-value">${value}</div>
-        <div class="stat-label">${statLabels[key] || key}</div>
+        <div class="stat-value">${escapeHtml(String(value))}</div>
+        <div class="stat-label">${escapeHtml(statLabels[key] || key)}</div>
       </div>`
     )
     .join("");
@@ -106,14 +98,18 @@ function renderAnomalies(result) {
   dimensionTabs.innerHTML = dims
     .map(
       (key, i) =>
-        `<button class="tab-btn ${i === 0 ? "active" : ""}" data-dim="${key}">${DIMENSION_LABELS[key] || key} (${result.dimensions[key].anomalies.length})</button>`
+        `<button class="tab-btn ${i === 0 ? "active" : ""}" role="tab" aria-selected="${i === 0}" data-dim="${key}">${escapeHtml(DIMENSION_LABELS[key] || key)} <span class="tab-count">${result.dimensions[key].anomalies.length}</span></button>`
     )
     .join("");
 
   dimensionTabs.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      dimensionTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      dimensionTabs.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       renderAnomalyList(result.dimensions[btn.dataset.dim].anomalies);
     });
   });
@@ -123,23 +119,36 @@ function renderAnomalies(result) {
 
 function renderAnomalyList(anomalies) {
   if (!anomalies.length) {
-    anomaliesList.innerHTML = `<p class="muted">Aucune anomalie détectée pour cette dimension. 🎉</p>`;
+    anomaliesList.innerHTML = `<p class="empty-state">Aucune anomalie détectée pour cette dimension.</p>`;
     return;
   }
   anomaliesList.innerHTML = anomalies
     .slice(0, 100)
     .map((a) => {
       const details = Object.entries(a.details || {})
-        .map(([k, v]) => `${k}: ${JSON.stringify(v)}`)
+        .map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(JSON.stringify(v))}`)
         .join(" · ");
+      const severity = a.severity || "low";
       return `
-        <div class="anomaly-item ${a.severity}">
-          <div class="anomaly-rule">${a.rule}${a.field ? ` — ${a.field}` : ""}</div>
-          <div class="anomaly-meta">Ligne ${a.row_index ?? "-"} · ${details}</div>
+        <div class="anomaly-item ${escapeHtml(severity)}">
+          <span class="sev-icon ${escapeHtml(severity)}" title="${escapeHtml(SEVERITY_LABELS[severity] || severity)}"></span>
+          <div class="anomaly-body">
+            <div class="anomaly-rule">${escapeHtml(a.rule)}${a.field ? ` — ${escapeHtml(a.field)}` : ""}</div>
+            <div class="anomaly-meta">Ligne ${a.row_index ?? "-"} · ${details}</div>
+          </div>
         </div>`;
     })
     .join("");
   if (anomalies.length > 100) {
-    anomaliesList.innerHTML += `<p class="muted">… et ${anomalies.length - 100} anomalies supplémentaires.</p>`;
+    anomaliesList.insertAdjacentHTML(
+      "beforeend",
+      `<p class="muted">… et ${anomalies.length - 100} anomalies supplémentaires.</p>`
+    );
   }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
 }
