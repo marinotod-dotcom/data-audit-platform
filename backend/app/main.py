@@ -19,12 +19,17 @@ app = FastAPI(
 # Cloud Shell (*-cs-*.cloudshell.dev), via une regex, avec credentials activés.
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1|\d+\.\d+\.\d+\.\d+)(:\d+)?|https://\d+-cs-.*\.cloudshell\.dev",
+    allow_origin_regex=(
+        r"^https?://"
+        r"(localhost|127\.0\.0\.1|\d+\.\d+\.\d+\.\d+)"
+        r"(:\d+)?$"
+        r"|^https://[a-zA-Z0-9-]+\.trycloudflare\.com$"
+        r"|^https://\d+-cs-[a-zA-Z0-9-]+\.cloudshell\.dev$"
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 app.include_router(health.router)
 app.include_router(upload.router)
 app.include_router(audit.router)
